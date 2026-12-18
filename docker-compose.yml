@@ -1,0 +1,24 @@
+# Optional local PostgreSQL service for ClearLoop development.
+# SQLite (`sqlite+pysqlite:///./clearloop_dev.db`) is the default when Docker is not running.
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: clearloop-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: clearloop
+      POSTGRES_USER: clearloop
+      POSTGRES_PASSWORD: clearloop
+    ports:
+      - "5432:5432"
+    volumes:
+      - clearloop_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clearloop -d clearloop"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  clearloop_pgdata:
