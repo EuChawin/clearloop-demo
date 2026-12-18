@@ -1,6 +1,7 @@
 """Application settings loaded from environment variables."""
 
 from functools import lru_cache
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -12,7 +13,10 @@ class Settings(BaseSettings):
     app_env: str = "development"
     api_v1_prefix: str = "/api/v1"
 
-    database_url: str = "sqlite+pysqlite:///./clearloop_dev.db"
+    database_url: str = Field(
+        default="sqlite+pysqlite:///./clearloop_dev.db",
+        validation_alias=AliasChoices("DATABASE_URL", "POSTGRES_URL"),
+    )
     cors_origins: str = "http://localhost:3000"
 
     llm_provider: str = "none"
@@ -21,6 +25,7 @@ class Settings(BaseSettings):
     auth_secret_key: str = "clearloop-dev-secret-change-in-prod"
     auth_token_expire_minutes: int = 480
     synthetic_dev_only: bool = True
+    auto_bootstrap_demo_db: bool = False
 
     model_config = SettingsConfigDict(
         env_file=".env",
