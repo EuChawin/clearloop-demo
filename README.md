@@ -1,7 +1,29 @@
 # ClearLoop — Radiology Follow-Up Coordination Platform
 
+[![Live Demo](https://img.shields.io/badge/Demo-clearloop--demo.vercel.app-3B5BDB?style=flat-square&logo=vercel&logoColor=white)](https://clearloop-demo.vercel.app)
+[![Case Study](https://img.shields.io/badge/Case_Study-Portfolio-1A1917?style=flat-square)](https://euchawin.vercel.app/projects/clearloop)
+[![Next.js](https://img.shields.io/badge/Next.js-15-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Python%203.13-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
+
 **Target Milestone:** Harvard Health Systems Innovation Lab (HSIL) Hackathon 2027 — Theme: *"Building High-Value Health Systems: Leveraging Artificial Intelligence"*  
 **Research Philosophy:** Blank-slate, evidence-first selection separating `[Verified Research / Official Data]`, `[Competitor / Market Fact]`, `[Analytical Inference]`, and `[Assumption]`. Zero fabricated interviews, pilots, or partnerships.
+
+```text
+Signed Radiology Report (Synthetic / Non-PHI)
+        │
+        ▼
+  [ FastAPI Extraction & Grounding Layer ]
+   ├── Mandatory verbatim character-span grounding
+   └── Low confidence ──► ABSTAINED_MANUAL_REVIEW
+        │
+        ▼
+  [ Deterministic protocol_rules Engine ]
+   └── Priority tier + follow-up due date
+        │
+        ▼
+  [ Next.js 15 Coordination Queue Dashboard ]
+```
 
 ---
 
